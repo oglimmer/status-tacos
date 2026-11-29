@@ -78,6 +78,16 @@ with a payload like the backend sends:
  "monitorId": 7, "tenantId": 1, "kind": "down"}
 ```
 
+## Widget
+
+`StatusTacosWidget/` is a WidgetKit extension: Home Screen (small, medium, large) and Lock Screen (circular, rectangular, inline). "Edit Widget" filters by tenant, environment, down-only and paused, like the widget of the Mac app. It also sets the right column (last downtime, uptime %, downtime %), the sort and the time frame (24h, 7d, 90d).
+
+- The widget loads the monitors from the server itself, about every 15 minutes. The app does not have to run.
+- It uses the sign-in of the app: a shared Keychain item (`keychain-access-groups`) and the settings in the App Group `group.de.oglimmer.statustacos`. On the first start after the update, the app copies its settings there.
+- The last good data is kept in the App Group. Without a connection, the widget shows it dimmed.
+- A tap on a monitor opens it in the app (`de.oglimmer.statustacos:/widget/monitor/<id>`). The reload button loads again.
+- The widget compiles some files of the app (API, Auth, settings, Brand). The list is in the project file: target `StatusTacosWidget`, exceptions of the `StatusTacos` folder.
+
 ## Build and run
 
 ```sh
@@ -135,6 +145,7 @@ Start the backend (`docker compose up` in the repository root). In the app, open
 | `Monitors/` | Monitor list: data, store, views |
 | `MonitorDetail/` | Monitor detail: data, store, views, response time chart |
 | `Push/` | Push alerts: permission, device token, settings screen, notification taps |
+| `../StatusTacosWidget/` | Home Screen and Lock Screen widget |
 | `Shared/` | Formatting and the downtime bar |
 | `../StatusTacosTests/` | Unit tests (Swift Testing) |
 

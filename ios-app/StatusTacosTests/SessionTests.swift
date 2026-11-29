@@ -115,6 +115,17 @@ struct SessionTests {
         #expect(store.load() != nil)
     }
 
+    @Test func usesTokensThatTheWidgetRefreshed() async throws {
+        StubURLProtocol.handler = route(token: { (500, "token endpoint must not be called") })
+        let store = MemoryTokenStore(expiredTokens())
+        let auth = AuthStore(settings: settings, tokenStore: store, session: session)
+        // The widget refreshes in its own process and writes the shared Keychain item.
+        store.save(TokenSet(accessToken: "fromWidget", refreshToken: "refresh2", idToken: nil,
+                            expiresAt: .now.addingTimeInterval(300)))
+
+        #expect(try await auth.accessToken() == "fromWidget")
+    }
+
     @Test func refreshStoresTheNewTokens() async throws {
         StubURLProtocol.handler = route(token: { (200, #"{"access_token":"new","expires_in":300,"token_type":"Bearer"}"#) })
         let store = MemoryTokenStore(expiredTokens())

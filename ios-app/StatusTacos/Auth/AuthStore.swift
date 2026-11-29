@@ -109,6 +109,11 @@ final class AuthStore {
         if let refreshTask {
             return try await refreshTask.value
         }
+        // The widget shares the Keychain item and may have refreshed the tokens meanwhile.
+        if let stored = tokenStore.load(), stored != tokens {
+            tokens = stored
+            if !stored.expires(within: 30) { return stored }
+        }
         guard let refreshToken = tokens?.refreshToken else {
             endLocalSession(message: AuthError.invalidGrant.errorDescription)
             throw AuthError.invalidGrant

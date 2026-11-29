@@ -11,6 +11,13 @@ enum Format {
         return String(format: "%.2f%%", locale: Locale(identifier: "en_US_POSIX"), floored)
     }
 
+    /// The rest of `uptime` to 100 %, so both always add up: 99.99% uptime is "0.01%" down.
+    static func downtimePercentage(uptime percentage: Double?) -> String {
+        guard let percentage else { return "N/A" }
+        let floored = (percentage * 100 + 1e-6).rounded(.down) / 100
+        return String(format: "%.2f%%", locale: Locale(identifier: "en_US_POSIX"), 100 - floored)
+    }
+
     static func responseTime(_ milliseconds: Int?) -> String {
         guard let milliseconds else { return "–" }
         if milliseconds < 1000 { return "\(milliseconds) ms" }

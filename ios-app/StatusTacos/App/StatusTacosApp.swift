@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct StatusTacosApp: App {
@@ -17,7 +18,8 @@ struct StatusTacosApp: App {
             return
         }
         #endif
-        let settings = AppSettings()
+        SharedContainer.moveSettingsToAppGroup()
+        let settings = AppSettings(defaults: SharedContainer.defaults)
         let tokenStore = KeychainTokenStore()
         AuthStore.clearTokensAfterInstall(tokenStore)
         let auth = AuthStore(settings: settings, tokenStore: tokenStore)
@@ -75,6 +77,14 @@ struct RootView: View {
                 await push.start()
             }
         }
+        .onOpenURL { url in
+            if let id = SharedContainer.monitorID(from: url), auth.phase == .signedIn {
+                router.open(monitorID: id)
+            }
+        }
+        // The widget loads with the tokens and the server of the app: show it the changes.
+        .onChange(of: auth.phase) { WidgetCenter.shared.reloadAllTimelines() }
+        .onChange(of: settings.serverURL) { WidgetCenter.shared.reloadAllTimelines() }
         .onChange(of: auth.phase) { _, phase in
             if phase == .signedOut {
                 push.reset()

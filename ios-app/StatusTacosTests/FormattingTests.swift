@@ -17,6 +17,13 @@ struct FormatTests {
         #expect(Format.uptime(0) == "0.00%")
     }
 
+    @Test func downtimeIsTheRestOfTheShownUptime() {
+        #expect(Format.downtimePercentage(uptime: 99.996) == "0.01%")
+        #expect(Format.downtimePercentage(uptime: 100) == "0.00%")
+        #expect(Format.downtimePercentage(uptime: 66.666) == "33.34%")
+        #expect(Format.downtimePercentage(uptime: nil) == "N/A")
+    }
+
     @Test func uptimeWithoutData() {
         #expect(Format.uptime(nil) == "N/A")
     }
