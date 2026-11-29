@@ -40,13 +40,13 @@ spec:
               protocol: TCP
           livenessProbe:
             httpGet:
-              path: /api/actuator/health
+              path: /
               port: {{ .Values.frontend.service.targetPort }}
             initialDelaySeconds: 30
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /api/actuator/health
+              path: /
               port: {{ .Values.frontend.service.targetPort }}
             initialDelaySeconds: 5
             periodSeconds: 5
