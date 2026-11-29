@@ -22,7 +22,7 @@ struct MonitorWidgetIntent: WidgetConfigurationIntent {
     @Parameter(title: "Right column", default: .uptime)
     var detail: DetailOption
 
-    @Parameter(title: "Sort", default: .status)
+    @Parameter(title: "Sort", description: "Down monitors always come first.", default: .name)
     var sort: SortOption
 
     @Parameter(title: "Time frame", description: "For the uptime and the downtime.", default: .week)
@@ -30,9 +30,12 @@ struct MonitorWidgetIntent: WidgetConfigurationIntent {
 
     init() {}
 
-    /// The filtered monitors in the order of `sort`. Ties go on by name, then by ID.
+    /// The filtered monitors in health groups like the app: down, no data, paused, up. In each group
+    /// by `sort`, then by name, then by ID.
     func monitors(_ monitors: [WidgetMonitor]) -> [WidgetMonitor] {
-        filter(monitors).sorted { a, b in
+        let rank: [WidgetMonitor.Health: Int] = [.down: 0, .pending: 1, .paused: 2, .up: 3]
+        return filter(monitors).sorted { a, b in
+            if a.health != b.health { return rank[a.health]! < rank[b.health]! }
             if let ordered = sort.ordered(a, b) { return ordered }
             let byName = a.name.localizedStandardCompare(b.name)
             return byName == .orderedSame ? a.id < b.id : byName == .orderedAscending
@@ -142,26 +145,19 @@ enum DetailOption: String, AppEnum {
 }
 
 enum SortOption: String, AppEnum {
-    case status, name, lastDown, uptime, tenant
+    case name, lastDown, uptime, tenant
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Sort"
     static let caseDisplayRepresentations: [Self: DisplayRepresentation] = [
-        .status: "Down first",
         .name: "Name",
         .lastDown: "Last downtime, newest first",
         .uptime: "Uptime, lowest first",
         .tenant: "Tenant, then name"
     ]
 
-    /// True or false when the sort key decides, nil on a tie. Monitors without a value come last.
+    /// The order inside a health group. True or false when the sort key decides, nil on a tie. Monitors without a value come last.
     func ordered(_ a: WidgetMonitor, _ b: WidgetMonitor) -> Bool? {
         switch self {
-        case .status:
-            // Down, no data, paused, up. The longest outage on top.
-            let rank: [WidgetMonitor.Health: Int] = [.down: 0, .pending: 1, .paused: 2, .up: 3]
-            if a.health != b.health { return rank[a.health]! < rank[b.health]! }
-            return a.isDown && a.downSince != b.downSince
-                ? (a.downSince ?? .distantFuture) < (b.downSince ?? .distantFuture) : nil
         case .name:
             return nil
         case .lastDown:
