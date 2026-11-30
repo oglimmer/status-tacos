@@ -35,6 +35,16 @@ A native iPhone and iPad client for Status Tacos. It shows your monitors and the
 - Tap a notification to open the monitor.
 - The web app shows push alerts read-only, with their owner. Only the owner changes them, in the app.
 
+**Apple Watch**
+
+- The watch app comes with the iPhone app. It signs in with the sign-in of the iPhone app: open the iPhone app once after you install it. After that, the watch renews its tokens itself and works without the iPhone nearby. Sign-out on the iPhone also signs out the watch.
+- Monitor list (down first, then no data, paused, up) with the counts. It refreshes every 60 seconds.
+- Filter button: only down, paused monitors, sort, time frame (24h, 7d, 90d), environments and tenants. Like the iPhone widget. The watch keeps the choice.
+- Monitor detail: status, how long down, last check, response time, status code, 7-day uptime. Set the monitor to active, silent or paused.
+- Complications (watch face): the same as the Lock Screen widgets. When you edit the watch face, pick "All monitors", "Down monitors", "PROD monitors" or one tenant.
+- Push alerts come from the iPhone. A tap opens the monitor in the watch app.
+- The iPhone and the watch use the same refresh token. In Keycloak, **Revoke Refresh Token** must stay off (the default). It is a realm setting: *Realm settings* → *Tokens*. Else the two devices sign each other out.
+
 ## Requirements
 
 - Xcode 26 or later

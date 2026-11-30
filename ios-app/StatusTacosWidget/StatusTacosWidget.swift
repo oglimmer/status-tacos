@@ -30,6 +30,27 @@ struct MonitorProvider: AppIntentTimelineProvider {
         return Timeline(entries: [MonitorEntry(date: .now, snapshot: snapshot, configuration: configuration)],
                         policy: policy)
     }
+
+    #if os(watchOS)
+    /// The watch face shows only recommended configurations. It has no "Edit Widget".
+    /// The choices when the user edits the watch face: all, down, PROD, and one per tenant of the last data.
+    func recommendations() -> [AppIntentRecommendation<MonitorWidgetIntent>] {
+        let down = MonitorWidgetIntent()
+        down.mode = .down
+        let prod = MonitorWidgetIntent()
+        prod.environments = [.prod]
+        let tenants = Set((WidgetSnapshot.cached()?.monitors ?? []).compactMap(\.tenantName))
+            .sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+            .map { name in
+                let intent = MonitorWidgetIntent()
+                intent.tenants = [TenantEntity(id: name)]
+                return AppIntentRecommendation(intent: intent, description: Text(name))
+            }
+        return [AppIntentRecommendation(intent: MonitorWidgetIntent(), description: "All monitors"),
+                AppIntentRecommendation(intent: down, description: "Down monitors"),
+                AppIntentRecommendation(intent: prod, description: "PROD monitors")] + tenants
+    }
+    #endif
 }
 
 @main
@@ -41,8 +62,12 @@ struct StatusTacosWidget: Widget {
         }
         .configurationDisplayName("Monitors")
         .description("See which monitors are down. Edit the widget to filter by tenant and environment.")
+        #if os(watchOS)
+        .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
+        #else
         .supportedFamilies([.systemSmall, .systemMedium, .systemLarge,
                             .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        #endif
     }
 }
 
@@ -59,11 +84,14 @@ extension WidgetSnapshot {
         fetchedAt: .now)
 }
 
+#if !os(watchOS)
 #Preview(as: .systemMedium) {
     StatusTacosWidget()
 } timeline: {
     MonitorEntry(date: .now, snapshot: .preview, configuration: MonitorWidgetIntent())
 }
+
+#endif
 
 #Preview(as: .accessoryRectangular) {
     StatusTacosWidget()

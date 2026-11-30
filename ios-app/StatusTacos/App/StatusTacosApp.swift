@@ -72,6 +72,8 @@ struct RootView: View {
             }
         }
         .task(id: auth.phase == .signedIn && scenePhase == .active) {
+            // The Apple Watch app gets the sign-in, and the sign-out.
+            WatchSync.shared.send(settings)
             // Registers this device for push alerts after sign-in and on every return to the app.
             if auth.phase == .signedIn && scenePhase == .active {
                 await push.start()

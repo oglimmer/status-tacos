@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		5AC00000000000000000006C /* StatusTacosWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5AC000000000000000000060 /* StatusTacosWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5AC0000000000000000000B5 /* StatusTacosWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5AC0000000000000000000A1 /* StatusTacosWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5AC0000000000000000000D1 /* StatusTacosWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 5AC0000000000000000000A0 /* StatusTacosWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -25,6 +27,20 @@
 			remoteGlobalIDString = 5AC000000000000000000064;
 			remoteInfo = StatusTacosWidget;
 		};
+		5AC0000000000000000000B7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5AC000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5AC0000000000000000000C0;
+			remoteInfo = StatusTacosWatchWidget;
+		};
+		5AC0000000000000000000D3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5AC000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5AC0000000000000000000B0;
+			remoteInfo = StatusTacosWatch;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -39,12 +55,36 @@
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5AC0000000000000000000B4 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5AC0000000000000000000B5 /* StatusTacosWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AC0000000000000000000D0 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				5AC0000000000000000000D1 /* StatusTacosWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		5AC000000000000000000002 /* StatusTacos.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StatusTacos.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AC000000000000000000003 /* StatusTacosTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = StatusTacosTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5AC000000000000000000060 /* StatusTacosWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StatusTacosWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AC0000000000000000000A0 /* StatusTacosWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StatusTacosWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AC0000000000000000000A1 /* StatusTacosWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = StatusTacosWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -71,6 +111,58 @@
 			);
 			target = 5AC000000000000000000064 /* StatusTacosWidget */;
 		};
+		5AC0000000000000000000A3 /* Exceptions for "StatusTacos" folder in "StatusTacosWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				API/APIClient.swift,
+				API/Models.swift,
+				App/AppSettings.swift,
+				Assets.xcassets,
+				Auth/AuthStore.swift,
+				Auth/OIDCClient.swift,
+				Auth/TokenStore.swift,
+				Shared/Brand.swift,
+				Shared/DateFormats.swift,
+				Shared/Formatting.swift,
+				Shared/SharedContainer.swift,
+			);
+			target = 5AC0000000000000000000B0 /* StatusTacosWatch */;
+		};
+		5AC0000000000000000000A4 /* Exceptions for "StatusTacosWidget" folder in "StatusTacosWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MonitorWidgetIntent.swift,
+				WidgetData.swift,
+			);
+			target = 5AC0000000000000000000B0 /* StatusTacosWatch */;
+		};
+		5AC0000000000000000000A5 /* Exceptions for "StatusTacos" folder in "StatusTacosWatchWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				API/APIClient.swift,
+				API/Models.swift,
+				App/AppSettings.swift,
+				Auth/AuthStore.swift,
+				Auth/OIDCClient.swift,
+				Auth/TokenStore.swift,
+				Shared/Brand.swift,
+				Shared/DateFormats.swift,
+				Shared/Formatting.swift,
+				Shared/SharedContainer.swift,
+			);
+			target = 5AC0000000000000000000C0 /* StatusTacosWatchWidget */;
+		};
+		5AC0000000000000000000A6 /* Exceptions for "StatusTacosWidget" folder in "StatusTacosWatchWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				MonitorWidgetIntent.swift,
+				MonitorWidgetView.swift,
+				PrivacyInfo.xcprivacy,
+				StatusTacosWidget.swift,
+				WidgetData.swift,
+			);
+			target = 5AC0000000000000000000C0 /* StatusTacosWatchWidget */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -78,6 +170,8 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				5AC000000000000000000063 /* Exceptions for "StatusTacos" folder in "StatusTacosWidget" target */,
+				5AC0000000000000000000A3 /* Exceptions for "StatusTacos" folder in "StatusTacosWatch" target */,
+				5AC0000000000000000000A5 /* Exceptions for "StatusTacos" folder in "StatusTacosWatchWidget" target */,
 			);
 			path = StatusTacos;
 			sourceTree = "<group>";
@@ -91,8 +185,15 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				5AC000000000000000000062 /* Exceptions for "StatusTacosWidget" folder in "StatusTacosWidget" target */,
+				5AC0000000000000000000A4 /* Exceptions for "StatusTacosWidget" folder in "StatusTacosWatch" target */,
+				5AC0000000000000000000A6 /* Exceptions for "StatusTacosWidget" folder in "StatusTacosWatchWidget" target */,
 			);
 			path = StatusTacosWidget;
+			sourceTree = "<group>";
+		};
+		5AC0000000000000000000A2 /* StatusTacosWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = StatusTacosWatch;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -119,6 +220,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5AC0000000000000000000B2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AC0000000000000000000C2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -128,6 +243,7 @@
 				5AC000000000000000000004 /* StatusTacos */,
 				5AC000000000000000000005 /* StatusTacosTests */,
 				5AC000000000000000000061 /* StatusTacosWidget */,
+				5AC0000000000000000000A2 /* StatusTacosWatch */,
 				5AC000000000000000000007 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -138,6 +254,8 @@
 				5AC000000000000000000002 /* StatusTacos.app */,
 				5AC000000000000000000003 /* StatusTacosTests.xctest */,
 				5AC000000000000000000060 /* StatusTacosWidget.appex */,
+				5AC0000000000000000000A0 /* StatusTacosWatch.app */,
+				5AC0000000000000000000A1 /* StatusTacosWatchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -153,11 +271,13 @@
 				5AC000000000000000000011 /* Frameworks */,
 				5AC000000000000000000013 /* Resources */,
 				5AC00000000000000000006B /* Embed Foundation Extensions */,
+				5AC0000000000000000000D0 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				5AC00000000000000000006D /* PBXTargetDependency */,
+				5AC0000000000000000000D2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				5AC000000000000000000004 /* StatusTacos */,
@@ -214,6 +334,49 @@
 			productReference = 5AC000000000000000000060 /* StatusTacosWidget.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		5AC0000000000000000000B0 /* StatusTacosWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AC0000000000000000000B8 /* Build configuration list for PBXNativeTarget "StatusTacosWatch" */;
+			buildPhases = (
+				5AC0000000000000000000B1 /* Sources */,
+				5AC0000000000000000000B2 /* Frameworks */,
+				5AC0000000000000000000B3 /* Resources */,
+				5AC0000000000000000000B4 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5AC0000000000000000000B6 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				5AC0000000000000000000A2 /* StatusTacosWatch */,
+			);
+			name = StatusTacosWatch;
+			packageProductDependencies = (
+			);
+			productName = StatusTacosWatch;
+			productReference = 5AC0000000000000000000A0 /* StatusTacosWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5AC0000000000000000000C0 /* StatusTacosWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5AC0000000000000000000C8 /* Build configuration list for PBXNativeTarget "StatusTacosWatchWidget" */;
+			buildPhases = (
+				5AC0000000000000000000C1 /* Sources */,
+				5AC0000000000000000000C2 /* Frameworks */,
+				5AC0000000000000000000C3 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StatusTacosWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = StatusTacosWatchWidget;
+			productReference = 5AC0000000000000000000A1 /* StatusTacosWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -234,6 +397,12 @@
 					5AC000000000000000000064 = {
 						CreatedOnToolsVersion = 27.0;
 					};
+					5AC0000000000000000000B0 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					5AC0000000000000000000C0 = {
+						CreatedOnToolsVersion = 27.2;
+					};
 				};
 			};
 			buildConfigurationList = 5AC000000000000000000050 /* Build configuration list for PBXProject "StatusTacos" */;
@@ -253,6 +422,8 @@
 				5AC000000000000000000010 /* StatusTacos */,
 				5AC000000000000000000020 /* StatusTacosTests */,
 				5AC000000000000000000064 /* StatusTacosWidget */,
+				5AC0000000000000000000B0 /* StatusTacosWatch */,
+				5AC0000000000000000000C0 /* StatusTacosWatchWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -273,6 +444,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		5AC000000000000000000067 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AC0000000000000000000B3 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AC0000000000000000000C3 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -303,6 +488,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		5AC0000000000000000000B1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5AC0000000000000000000C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -315,6 +514,16 @@
 			isa = PBXTargetDependency;
 			target = 5AC000000000000000000064 /* StatusTacosWidget */;
 			targetProxy = 5AC00000000000000000006E /* PBXContainerItemProxy */;
+		};
+		5AC0000000000000000000B6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5AC0000000000000000000C0 /* StatusTacosWatchWidget */;
+			targetProxy = 5AC0000000000000000000B7 /* PBXContainerItemProxy */;
+		};
+		5AC0000000000000000000D2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5AC0000000000000000000B0 /* StatusTacosWatch */;
+			targetProxy = 5AC0000000000000000000D3 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -574,6 +783,112 @@
 			};
 			name = Release;
 		};
+		5AC0000000000000000000B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StatusTacosWatch/StatusTacosWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = SBFZ9G94BG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Status Tacos";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.oglimmer.statustacos;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = de.oglimmer.statustacos.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		5AC0000000000000000000BA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = StatusTacosWatch/StatusTacosWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = SBFZ9G94BG;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Status Tacos";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.oglimmer.statustacos;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = de.oglimmer.statustacos.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		5AC0000000000000000000C9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StatusTacosWidget/StatusTacosWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = SBFZ9G94BG;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StatusTacosWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Status Tacos";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = de.oglimmer.statustacos.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		5AC0000000000000000000CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = StatusTacosWidget/StatusTacosWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 10;
+				DEVELOPMENT_TEAM = SBFZ9G94BG;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = StatusTacosWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Status Tacos";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.2;
+				PRODUCT_BUNDLE_IDENTIFIER = de.oglimmer.statustacos.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -609,6 +924,24 @@
 			buildConfigurations = (
 				5AC000000000000000000069 /* Debug */,
 				5AC00000000000000000006A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5AC0000000000000000000B8 /* Build configuration list for PBXNativeTarget "StatusTacosWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AC0000000000000000000B9 /* Debug */,
+				5AC0000000000000000000BA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5AC0000000000000000000C8 /* Build configuration list for PBXNativeTarget "StatusTacosWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5AC0000000000000000000C9 /* Debug */,
+				5AC0000000000000000000CA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

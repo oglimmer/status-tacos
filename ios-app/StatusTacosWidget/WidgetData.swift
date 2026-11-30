@@ -35,11 +35,16 @@ struct WidgetSnapshot: Codable, Equatable {
     static func load(_ timeframe: WidgetTimeframe) async -> WidgetSnapshot {
         let settings = AppSettings(defaults: SharedContainer.defaults)
         let auth = AuthStore(settings: settings)
+        return await load(timeframe, auth: auth, api: APIClient(settings: settings, auth: auth))
+    }
+
+    /// Loads the monitors with the sign-in of the caller. The watch app uses it for its list.
+    @MainActor
+    static func load(_ timeframe: WidgetTimeframe, auth: AuthStore, api: APIClient) async -> WidgetSnapshot {
         guard auth.phase == .signedIn else {
             clearCache()
             return WidgetSnapshot(monitors: [], fetchedAt: .now, notice: .signedOut)
         }
-        let api = APIClient(settings: settings, auth: auth)
         do {
             async let monitors = api.monitors()
             async let statuses = api.monitorStatuses()
@@ -91,6 +96,11 @@ struct WidgetMonitor: Codable, Hashable, Identifiable {
     var lastDownAt: Date? = nil
     /// Uptime in percent in the time frame of the widget. Nil without checks.
     var uptime: Double? = nil
+    /// Checked, but no alerts. Optional, so the caches of older versions still load.
+    var isSilent: Bool? = nil
+    var lastCheckedAt: Date? = nil
+    var lastResponseTimeMs: Int? = nil
+    var lastStatusCode: Int? = nil
 
     var isDown: Bool { health == .down }
 
@@ -109,7 +119,9 @@ struct WidgetMonitor: Codable, Hashable, Identifiable {
                 id: monitor.id, name: monitor.name, tenantName: monitor.tenant?.name,
                 environment: monitor.environment?.rawValue, health: health,
                 downSince: health == .down ? status?.outageStartedAt : nil,
-                lastDownAt: status?.lastDownAt, uptime: uptimes[monitor.id])
+                lastDownAt: status?.lastDownAt, uptime: uptimes[monitor.id], isSilent: monitor.state == .silent,
+                lastCheckedAt: status?.lastCheckedAt, lastResponseTimeMs: status?.lastResponseTimeMs,
+                lastStatusCode: status?.lastStatusCode)
         }
     }
 }

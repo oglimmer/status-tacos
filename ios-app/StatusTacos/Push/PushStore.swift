@@ -283,15 +283,3 @@ enum PushCoverage: Equatable {
         return .save(PushAlertRequest(isActive: enabled ? true : existing.isActive, allMonitors: false, monitorIds: ids.sorted()))
     }
 }
-
-/// The custom keys of the notifications of the backend (PushMessage.java).
-enum PushPayload {
-    static func monitorID(from userInfo: [AnyHashable: Any]) -> Int? {
-        switch userInfo["monitorId"] {
-        case let value as Int: value
-        case let value as NSNumber: value.intValue
-        case let value as String: Int(value)
-        default: nil
-        }
-    }
-}

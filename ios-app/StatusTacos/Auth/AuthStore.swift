@@ -65,6 +65,14 @@ final class AuthStore {
         }
     }
 
+    /// Signs in with the tokens of the iPhone app. The Apple Watch app uses it; it renews them itself after that.
+    func adopt(_ newTokens: TokenSet) {
+        errorMessage = nil
+        noticeMessage = nil
+        store(newTokens)
+        phase = .signedIn
+    }
+
     /// Signs out here and ends the session at the identity provider.
     func signOut() async {
         let refreshToken = tokens?.refreshToken

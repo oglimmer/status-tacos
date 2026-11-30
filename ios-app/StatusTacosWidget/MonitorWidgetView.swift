@@ -26,6 +26,9 @@ struct MonitorWidgetView: View {
         case .accessoryRectangular:
             RectangularView(snapshot: entry.snapshot, monitors: monitors, downCount: downCount)
         default:
+            #if os(watchOS)
+            EmptyView()
+            #else
             if entry.snapshot.notice == .signedOut {
                 EmptyState(text: "Sign in to Status Tacos to see your monitors.")
             } else if entry.snapshot.monitors.isEmpty && entry.snapshot.notice == nil {
@@ -34,19 +37,26 @@ struct MonitorWidgetView: View {
                 MonitorList(entry: entry, monitors: monitors, downCount: downCount, family: family,
                             isFullColor: renderingMode == .fullColor)
             }
+            #endif
         }
     }
 
     /// Small and Lock Screen widgets have one tap target: the worst monitor, else the app.
     private var singleLink: URL? {
+        #if os(watchOS)
+        return monitors.first(where: \.isDown).map { SharedContainer.monitorURL(id: $0.id) }
+        #else
         switch family {
         case .systemMedium, .systemLarge: nil
         default: monitors.first(where: \.isDown).map { SharedContainer.monitorURL(id: $0.id) }
         }
+        #endif
     }
 }
 
 // MARK: - Home Screen
+
+#if !os(watchOS)
 
 private struct MonitorList: View {
     let entry: MonitorEntry
@@ -283,6 +293,8 @@ private struct EmptyState: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
+
+#endif
 
 // MARK: - Lock Screen
 
