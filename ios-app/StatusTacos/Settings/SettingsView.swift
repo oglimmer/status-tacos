@@ -143,6 +143,17 @@ private struct DateTimeSection: View {
                 }
             }
         }
+        Section {
+            Picker("Downtime bar", selection: $settings.downtimeBar) {
+                ForEach(DowntimeBarChoice.allCases, id: \.self) { choice in
+                    Text(choice.title).tag(choice)
+                }
+            }
+        } header: {
+            Text("Monitor list")
+        } footer: {
+            Text("Dynamic shows the bars only when a monitor in the list had a downtime.")
+        }
     }
 }
 

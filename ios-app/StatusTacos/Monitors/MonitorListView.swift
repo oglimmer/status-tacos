@@ -153,6 +153,8 @@ struct MonitorListView: View {
         }
     }
 
+    private var showsDowntimeBars: Bool { settings.downtimeBar.showsBars(for: visibleMonitors) }
+
     private func monitorSection(_ section: MonitorListSection) -> some View {
         Section {
             ForEach(section.monitors) { monitor in
@@ -161,6 +163,7 @@ struct MonitorListView: View {
                     NavigationLink(value: monitor.id) { EmptyView() }
                         .opacity(0)
                     MonitorRow(monitor: monitor, isUpdating: store.updatingStateIDs.contains(monitor.id),
+                               accent: settings.accentColor, showsDowntimeBar: showsDowntimeBars,
                                now: store.lastUpdated ?? .now)
                 }
                 .accessibilityElement(children: .ignore)

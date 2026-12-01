@@ -21,6 +21,7 @@ final class AppSettings {
         static let accentColorHex = "settings.accentColorHex"
         static let dateFormat = "settings.dateFormat"
         static let timeFormat = "settings.timeFormat"
+        static let downtimeBar = "settings.downtimeBar"
     }
 
     @ObservationIgnored private let defaults: UserDefaults
@@ -56,6 +57,11 @@ final class AppSettings {
         didSet { defaults.set(timeFormat.rawValue, forKey: Keys.timeFormat) }
     }
 
+    /// When the monitor list shows the downtime bar under each row.
+    var downtimeBar: DowntimeBarChoice {
+        didSet { defaults.set(downtimeBar.rawValue, forKey: Keys.downtimeBar) }
+    }
+
     /// Formats dates and times with `dateFormat` and `timeFormat`.
     var dateFormats: DateFormats { DateFormats(date: dateFormat, time: timeFormat) }
 
@@ -81,6 +87,7 @@ final class AppSettings {
             ?? Self.defaultAccentColorHex
         dateFormat = defaults.string(forKey: Keys.dateFormat).flatMap(DateFormatChoice.init(rawValue:)) ?? .system
         timeFormat = defaults.string(forKey: Keys.timeFormat).flatMap(TimeFormatChoice.init(rawValue:)) ?? .system
+        downtimeBar = defaults.string(forKey: Keys.downtimeBar).flatMap(DowntimeBarChoice.init(rawValue:)) ?? .always
     }
 
     var apiBaseURL: URL { serverURL.appending(path: "api/v1") }
@@ -127,5 +134,21 @@ final class AppSettings {
     nonisolated static func normalizedClientID(_ text: String) -> String? {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
+    }
+}
+
+/// When the monitor list shows the downtime bar under each row.
+enum DowntimeBarChoice: String, CaseIterable, Sendable {
+    case always
+    /// Only when at least one monitor in the list has a downtime in the time frame.
+    case dynamic
+    case off
+
+    var title: String {
+        switch self {
+        case .always: "Always"
+        case .dynamic: "Dynamic"
+        case .off: "Off"
+        }
     }
 }

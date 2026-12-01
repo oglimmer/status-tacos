@@ -62,11 +62,22 @@ extension MonitorSummary {
     }
 }
 
+extension DowntimeBarChoice {
+    func showsBars(for monitors: [MonitorSummary]) -> Bool {
+        switch self {
+        case .always: true
+        case .off: false
+        case .dynamic: monitors.contains { $0.health != .paused && !($0.uptime?.downPeriods.isEmpty ?? true) }
+        }
+    }
+}
+
 struct MonitorRow: View {
     let monitor: MonitorSummary
     var isUpdating = false
     /// The user's accent color: a good uptime shows in it.
     var accent: Color = Brand.teal
+    var showsDowntimeBar = true
     /// Time of the data: the "down 12 min" counts to it.
     var now: Date = .now
 
@@ -84,7 +95,7 @@ struct MonitorRow: View {
                     .layoutPriority(1)
             }
 
-            if monitor.health != .paused, let window = monitor.uptimeWindow {
+            if showsDowntimeBar, monitor.health != .paused, let window = monitor.uptimeWindow {
                 DowntimeBar(
                     periods: monitor.uptime?.downPeriods ?? [],
                     start: window.start, end: window.end, checkedFrom: window.checkedFrom, height: 7)

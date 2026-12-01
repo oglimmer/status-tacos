@@ -195,4 +195,18 @@ struct AppSettingsTests {
         defaults.set("xyz", forKey: "settings.accentColorHex")
         #expect(AppSettings(defaults: defaults).accentColorHex == "33ADA4")
     }
+
+    @MainActor
+    @Test func storesTheDowntimeBarChoice() throws {
+        let suite = "test.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.downtimeBar == .always)
+        settings.downtimeBar = .dynamic
+        #expect(AppSettings(defaults: defaults).downtimeBar == .dynamic)
+        defaults.set("xyz", forKey: "settings.downtimeBar")
+        #expect(AppSettings(defaults: defaults).downtimeBar == .always)
+    }
 }

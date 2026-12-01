@@ -7,7 +7,7 @@ private let now = Date(timeIntervalSince1970: 1_800_000_000)
 private func summary(
     _ id: Int, _ name: String, state: MonitorState = .active, status type: StatusType? = .up,
     responseTime: Int? = 154, statusCode: Int? = 200, uptime: Double? = 99.99,
-    environment: MonitorEnvironment? = nil
+    environment: MonitorEnvironment? = nil, downPeriods: [DownPeriod]? = nil
 ) -> MonitorSummary {
     let status = type.map {
         MonitorStatusDTO(
@@ -19,7 +19,7 @@ private func summary(
         monitorId: id, periodType: .sevenDays, periodStart: nil, periodEnd: nil, intervalMinutes: nil,
         totalChecks: nil, successfulChecks: nil, uptimePercentage: uptime, minResponseTimeMs: nil,
         maxResponseTimeMs: nil, avgResponseTimeMs: nil, p99ResponseTimeMs: nil, responseTimeDataPoints: nil,
-        statusDownPeriods: nil)
+        statusDownPeriods: downPeriods)
     return MonitorSummary(
         id: id, name: name, url: "https://example.com", tenant: nil, state: state, alertingThreshold: nil,
         createdAt: nil, status: status, uptime: MonitorUptime(stats: week), environment: environment)
@@ -78,5 +78,18 @@ struct MonitorRowTests {
             == "Shop, Production, Silent, no alerts, Up, 154 ms, 99.99% uptime in 7 days")
         let paused = summary(2, "Old", state: .inactive, status: nil)
         #expect(paused.rowAccessibilityLabel(now: now) == "Old, Paused")
+    }
+}
+
+struct DowntimeBarChoiceTests {
+    private let outage = [DownPeriod(start: now.addingTimeInterval(-600), end: now)]
+
+    @Test func dynamicShowsBarsOnlyWhenAMonitorHadADowntime() {
+        #expect(!DowntimeBarChoice.dynamic.showsBars(for: mixed))
+        #expect(DowntimeBarChoice.dynamic.showsBars(for: mixed + [summary(6, "Flaky", downPeriods: outage)]))
+        // A paused monitor shows no bar, so its downtime does not count.
+        #expect(!DowntimeBarChoice.dynamic.showsBars(for: [summary(7, "Old", state: .inactive, status: nil, downPeriods: outage)]))
+        #expect(DowntimeBarChoice.always.showsBars(for: mixed))
+        #expect(!DowntimeBarChoice.off.showsBars(for: [summary(6, "Flaky", downPeriods: outage)]))
     }
 }
