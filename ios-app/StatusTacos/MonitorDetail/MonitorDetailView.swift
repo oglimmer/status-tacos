@@ -122,7 +122,7 @@ struct MonitorDetailView: View {
                     }
                 }
             }
-            .tint(Brand.up)
+            .tint(settings.accentColor)
             .disabled(isSaving || coverage == .allMonitors || push.permission == .denied)
         } header: {
             Text("Push on this iPhone")
@@ -159,7 +159,7 @@ struct MonitorDetailView: View {
             HStack(alignment: .center) {
                 Text(health.title)
                     .font(.title2.weight(.bold))
-                    .foregroundStyle(health.color)
+                    .foregroundStyle(health == .up ? settings.accentColor : health.color)
                 Spacer(minLength: 8)
                 if let environment = summary?.environment {
                     EnvironmentBadge(environment: environment)
@@ -243,7 +243,7 @@ struct MonitorDetailView: View {
                 } label: {
                     HStack(spacing: Self.iconSpacing) {
                         Circle()
-                            .fill(state.color)
+                            .fill(state == .active ? settings.accentColor : state.color)
                             .frame(width: dotSize, height: dotSize)
                             .frame(width: iconColumnWidth)
                             .accessibilityHidden(true)

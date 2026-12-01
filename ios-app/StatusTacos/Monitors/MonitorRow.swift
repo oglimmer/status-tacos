@@ -30,9 +30,13 @@ extension MonitorSummary {
         }
     }
 
-    /// Color of the uptime: red while down, else by the level.
-    var rowUptimeColor: Color {
-        health == .down ? Brand.down : UptimeLevel(uptime?.uptimePercentage).color
+    /// Color of the uptime: red while down, a good uptime in the accent color, else by the level.
+    func rowUptimeColor(accent: Color) -> Color {
+        if health == .down { return Brand.down }
+        switch UptimeLevel(uptime?.uptimePercentage) {
+        case .excellent, .good: return accent
+        case let level: return level.color
+        }
     }
 
     /// What VoiceOver reads for a row: name, environment, state, status, uptime.
@@ -61,6 +65,8 @@ extension MonitorSummary {
 struct MonitorRow: View {
     let monitor: MonitorSummary
     var isUpdating = false
+    /// The user's accent color: a good uptime shows in it.
+    var accent: Color = Brand.teal
     /// Time of the data: the "down 12 min" counts to it.
     var now: Date = .now
 
@@ -134,7 +140,7 @@ struct MonitorRow: View {
             VStack(alignment: .trailing, spacing: 0) {
                 Text(Format.uptime(monitor.uptime?.uptimePercentage))
                     .font(.body.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(monitor.rowUptimeColor)
+                    .foregroundStyle(monitor.rowUptimeColor(accent: accent))
                 Text(monitor.timeframe.title)
                     .font(.caption)
                     .foregroundStyle(.secondary)
